@@ -1,5 +1,8 @@
 ## ChangeLog
 
+#### Version 1.5.8 (31.12.2026)
+- Send team credentials when updating the push token
+
 #### Version 1.5.7 (20.5.2026)
 - Added FOREGROUND_SERVICE_LOCATION and POST_NOTIFICATIONS permission
 
