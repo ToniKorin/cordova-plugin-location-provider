@@ -246,7 +246,7 @@ public class LocationService extends IntentService
             JSONObject teams = config.optJSONObject("teams");
             if (teams != null) {
                 String uuid = config.optString("uuid", "");
-                MessageServer pushServer = new MessageServer();
+                int version = config.optInt("version", 1618);
                 JSONArray teamNames = teams.names();
                 for (int i = 0; i < teamNames.length(); ++i) {
                     JSONObject team = teams.optJSONObject(teamNames.getString(i));
@@ -254,6 +254,9 @@ public class LocationService extends IntentService
                     String ownName = team.optString("member", "");
                     String teamHost = team.optString("host", "");
                     String pushUrl = config.optString("pushUrl", "").replace("{host}", teamHost);
+                    // Server requires the team's own password/secret
+                    MessageServer pushServer = new MessageServer(ownName, teamName,
+                            team.optString("password", ""), team.optString("s", ""), pushUrl, version);
                     pushServer.updatePushToken(ownName, teamName, pushToken, uuid, pushUrl);
                 }
             }
